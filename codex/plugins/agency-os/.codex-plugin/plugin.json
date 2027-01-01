@@ -1,7 +1,7 @@
 {
   "name": "agency-os",
-  "version": "1.26.0",
-  "description": "Agency OS per Codex: connessione MCP, 14 skill operative e logo in un unico plugin.",
+  "version": "2.0.0",
+  "description": "Skill operative per tutta Agency OS 2.0, dal daily brief a clienti, progetti, vendite, marketing ed economics, tramite MCP autenticato.",
   "author": {
     "name": "Agency OS",
     "url": "https://agency-os.it"
@@ -16,6 +16,9 @@
     "projects",
     "tasks",
     "editorial",
+    "sales",
+    "marketing",
+    "economics",
     "para",
     "mcp"
   ],
@@ -24,7 +27,7 @@
   "interface": {
     "displayName": "Agency OS",
     "shortDescription": "Tutta Agency OS nel pannello",
-    "longDescription": "Apri tutta Agency OS nel pannello laterale di Codex: panoramica, clienti, progetti, task, calendario, meeting, PED e le aree consentite al tuo account. Sessione dedicata persistente con rinnovo automatico. Include connessione MCP autenticata e 14 skill operative.",
+    "longDescription": "Apri tutta Agency OS nel pannello laterale di Codex: panoramica, clienti, progetti, task, calendario, meeting, sales, marketing, economics e le aree consentite al tuo account. Sessione dedicata persistente con rinnovo automatico. Include connessione MCP autenticata e 30 skill operative.",
     "developerName": "Agency OS",
     "category": "Productivity",
     "capabilities": [

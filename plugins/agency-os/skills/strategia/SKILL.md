@@ -5,14 +5,16 @@ description: Crea, compila, verifica e manda al cliente una strategia di marketi
 
 # Strategia cliente
 
-La strategia è un documento a blocchi in quattro sezioni (Strategia generale, Meta e creative, Sito, Email) che il cliente apre con un link (`/strategia/<token>`): commenta una sezione o un singolo elemento (un'attività, un brief, un ad set, un'email) e risponde «Approva» o «Richiedi modifiche». Leggi [campi e mutazioni](../agency-os-operations/references/campi-e-mutazioni.md) e [controlli di sicurezza](../agency-os-operations/references/controlli-di-sicurezza.md). Gli strumenti sono nel toolset `kpi`.
+Prima di iniziare chiama `get_working_profile` con `skill: "strategia"`, se lo schema la accetta, altrimenti senza `skill`. Con più agenzie chiedi quale e passa sempre `agency_id`.
+
+La strategia è un documento a blocchi in quattro sezioni (Strategia generale, Meta e creative, Sito, Email) che il cliente apre con un link (`/documento/<token>`): commenta una sezione o un singolo elemento (un'attività, un brief, un ad set, un'email) e risponde «Approva» o «Richiedi modifiche». Leggi [campi e mutazioni](../agency-os-operations/references/campi-e-mutazioni.md) e [controlli di sicurezza](../agency-os-operations/references/controlli-di-sicurezza.md). Gli strumenti sono nel toolset `kpi`.
 
 ## Sequenza
 
 1. **Parti da qualcosa**: `list_client_strategies` con `client_id`. Se il cliente ha già una strategia simile, `create_client_strategy` con `start_from: previous` (stessa struttura, senza id e risultati Meta, brief di nuovo «da produrre»). Altrimenti `start_from: template` con un modello di `list_client_strategy_templates` (`ecommerce_promo` per una promo e-commerce tipo Black Friday). Una strategia già scritta per intero si passa con `start_from: blocks`.
 2. **Leggi la struttura**: `get_client_strategy` restituisce i blocchi per sezione con `id` e le `items` (chiave e titolo degli elementi). Nel modello la parte fissa (metodo, regole, controlli) è già scritta; la parte variabile del cliente (date, aliquote, importi, percorsi, campagne, brief) va compilata.
 3. **Compila**: `upsert_client_strategy_item` per un elemento alla volta (con `merge: true` aggiorna solo i campi passati; per un ad set `parent_key` è la chiave della campagna), `update_client_strategy_block` per riscrivere un blocco intero (rimanda tutti i campi), `add_` / `move_` / `delete_client_strategy_block` per la struttura.
-4. **Meta Ads**: Agency OS non legge Meta da solo. Leggi l'account con il connettore Meta Ads (campagne e ad set con id, budget, obiettivo; insights per spesa, acquisti e valore), poi:
+4. **Meta Ads**: Se i risultati non sono già in Agency OS, leggi l'account con il connettore Meta Ads (campagne e ad set con id, budget, obiettivo; insights per spesa, acquisti e valore), poi:
    - `import_meta_structure_to_strategy` collega campagne e ad set ai blocchi «Campagne e ad set» (per `strategy_key`, per id già salvato o per nome). I budget di Meta sono in centesimi: passali in euro. `add_missing` aggiunge quello che manca, `overwrite_fields` sostituisce i valori della strategia.
    - `import_meta_results_to_strategy` salva la lettura dei risultati (con `read_at` e `period`) e la collega a campagne, ad set e brief che hanno quell'id.
    Non inventare numeri: se un dato non c'è, lascialo fuori e dillo.
@@ -47,3 +49,10 @@ Solo se l'agenzia ha già un documento finito a mano in HTML: aggiungilo come bl
 - Scrivi per chi non lavora nel marketing: spiega MER, ROAS e retargeting la prima volta.
 
 Non eliminare strategie già mandate: archiviale (`archive_client_strategy`). Non rigenerare il link (`regenerate_client_strategy_public_link`) senza richiesta esplicita: il vecchio smette di funzionare.
+
+## Regole della 2.0
+- La stessa app fa strategie, analisi di mercato, audit e documenti liberi: si sceglie con `kind`. Cerca il modello giusto con `list_client_strategy_templates`.
+- Passa sempre `version`: se il documento è cambiato nel frattempo ricevi un rifiuto; rileggi e riapplica. Non cambiare gli `id` dei blocchi: tengono agganciati i commenti.
+- Un modello salvato contiene i testi del cliente da cui nasce e lo vede solo chi segue quel cliente: togli nomi e numeri prima di salvarlo.
+- PDF: `create_client_strategy_pdf_export` dà un link temporaneo. Copia: `duplicate_client_strategy`.
+- Un link chiuso e riacceso cambia indirizzo.

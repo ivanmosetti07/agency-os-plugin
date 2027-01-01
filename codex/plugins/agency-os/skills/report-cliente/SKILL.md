@@ -5,6 +5,8 @@ description: Prepara, aggiorna, verifica e consegna il report dei risultati a un
 
 # Report cliente
 
+Prima di iniziare chiama `get_working_profile` con `skill: "report-cliente"`, se lo schema la accetta, altrimenti senza `skill`. Con più agenzie chiedi quale e passa sempre `agency_id`.
+
 Il report cliente è un documento a blocchi che il cliente apre con un link (`/report/<token>`), come il PED. Leggi [campi e mutazioni](../agency-os-operations/references/campi-e-mutazioni.md) e [controlli di sicurezza](../agency-os-operations/references/controlli-di-sicurezza.md). Gli strumenti sono nel toolset `kpi`.
 
 ## Sequenza
@@ -39,3 +41,9 @@ Un capitolo è una serie di blocchi consecutivi con lo stesso `service`: `sectio
 - Testi chiari per chi non lavora nel marketing: spiega «attribuito», «ROAS», «organico» la prima volta.
 
 Non cancellare report già inviati: archiviali. Non rigenerare il link (`regenerate_client_report_public_link`) senza richiesta esplicita: il vecchio smette di funzionare.
+
+## Regole della 2.0
+- Non cambiare gli `id` dei blocchi: tengono agganciate le domande del cliente.
+- `duplicate_client_report` copia, `reopen_client_report_question` riapre una domanda chiusa.
+- Un modello salvato lo vede solo chi segue il cliente da cui nasce.
+- Un report archiviato si legge e basta: per correggerlo va prima ripristinato.

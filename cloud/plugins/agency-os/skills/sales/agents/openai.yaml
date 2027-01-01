@@ -1,0 +1,13 @@
+interface:
+  display_name: "Sales"
+  short_description: "Lead, trattative, pagamenti e onboarding"
+  default_prompt: "Usa $sales per vedere chi devo sentire oggi."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Lead, trattative, pagamenti, onboarding e prenotazioni"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

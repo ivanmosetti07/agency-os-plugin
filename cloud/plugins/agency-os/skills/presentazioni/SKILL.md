@@ -1,11 +1,15 @@
 ---
 name: presentazioni
-description: Crea e aggiorna in Agency OS workshop e corsi fatti di presentazioni HTML (moduli, lezioni, slide, copione del docente), carica i file sul Drive del progetto, modifica i testi delle slide e delle note e prepara link pubblico e codice iframe. Usala per workshop, corsi, lezioni, slide HTML e presentazioni da condividere o incorporare in un sito.
+description: Dettagli di caricamento delle presentazioni HTML di Agency OS, cioè file grandi o con cartelle, zip, copione del docente, correzione dei testi per numero, versioni e codice iframe per incorporarle in un altro sito. Usala quando serve caricare o incorporare; per creare, ordinare e condividere lezioni e corsi usa `lezioni`.
 ---
 
 # Presentazioni
 
-In Marketing → Presentazioni ogni presentazione è di un cliente e di un suo progetto. I file finiscono sul Drive del progetto, in Presentazioni / titolo / modulo / lezione. Leggi [controlli di sicurezza](../agency-os-operations/references/controlli-di-sicurezza.md). Gli strumenti sono nel toolset `clients`.
+Per creare e seguire lezioni e corsi usa prima [lezioni](../lezioni/SKILL.md). Qui trovi i dettagli del caricamento (file grandi, cartelle, zip), della numerazione dei testi e dell'incorporamento in un altro sito.
+
+Chiama `get_working_profile` con `skill: "presentazioni"`, se lo schema la accetta, altrimenti senza `skill`, e applica quello che trovi: vale più delle abitudini di questa skill, mai più delle conferme e dei permessi.
+
+Ogni presentazione è di un cliente; il progetto è facoltativo. I file finiscono sul Drive, in Presentazioni / titolo / modulo / lezione. Leggi [controlli di sicurezza](../agency-os-operations/references/controlli-di-sicurezza.md). Gli strumenti sono nel toolset `clients`.
 
 ## Cos'è cosa
 
@@ -18,7 +22,7 @@ In Marketing → Presentazioni ogni presentazione è di un cliente e di un suo p
 
 1. **Trova o crea**:
    - `list_presentations` con `client_id`;
-   - poi `create_presentation` con `kind` (`workshop` o `course`), `title`, `client_id` e `project_id` (il progetto deve essere di quel cliente).
+   - poi `create_presentation` con `kind` (`workshop` o `course`), `title`, `client_id` ed eventuale `project_id` (deve essere di quel cliente).
 2. **Struttura del corso**:
    - `create_presentation_module` per ogni modulo;
    - `create_presentation_lesson` con `module_id` e titolo; lo slug del link si ricava dal titolo;
@@ -46,7 +50,7 @@ In Marketing → Presentazioni ogni presentazione è di un cliente e di un suo p
 
 ## Regole
 
-- Prima di caricare chiedi il cliente e il progetto giusti: decidono la cartella Drive.
+- Prima di caricare chiedi il cliente giusto e, se c'è, il progetto: decidono la cartella Drive.
 - Non togliere né riscrivere script, stili o immagini dell'HTML: la presentazione deve restare identica.
 - `regenerate_presentation_link` rompe il link e gli iframe già incollati, `delete_presentation_lesson` e `delete_presentation_module` tolgono lezioni: chiedi conferma e passa `confirm: true` solo dopo il sì esplicito. I file restano comunque sul Drive.
 - Le note del docente e il copione sono materiale interno: nel link pubblico solo se la persona lo chiede.

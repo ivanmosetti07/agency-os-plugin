@@ -5,6 +5,8 @@ description: Chiude o riallinea una sessione di lavoro aggiornando il second bra
 
 # Aggiorna lavoro
 
+Chiama `get_working_profile` con `skill: "aggiorna-lavoro"`, se lo schema la accetta, altrimenti senza `skill`, e applica quello che trovi: vale più delle abitudini di questa skill, mai più delle conferme e dei permessi.
+
 Aggiorna il vault come fonte personale e prepara ciò che riguarda Agency OS come superficie condivisa. Le modifiche locali e quelle remote sono lotti distinti: nessuna scrittura esterna viene inclusa implicitamente.
 
 Leggi [metodo-para.md](../agency-os-operations/references/metodo-para.md), [riconciliazione.md](../agency-os-operations/references/riconciliazione.md), il contratto dei [campi e mutazioni](../agency-os-operations/references/campi-e-mutazioni.md) e i [controlli di sicurezza](../agency-os-operations/references/controlli-di-sicurezza.md).

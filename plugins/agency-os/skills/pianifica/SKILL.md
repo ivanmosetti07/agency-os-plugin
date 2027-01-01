@@ -5,6 +5,8 @@ description: Trasforma un allineamento, transcript, recap, idee o elenco attivit
 
 # Pianifica
 
+Chiama `get_working_profile` con `skill: "pianifica"`, se lo schema la accetta, altrimenti senza `skill`, e applica quello che trovi: vale più delle abitudini di questa skill, mai più delle conferme e dei permessi.
+
 Porta il contesto a un piano concreto, nuovo o dentro un progetto esistente. Mantieni outcome, nomi e fasi scelti dall'utente: aggiungi solo attività necessarie al risultato, senza sostituire la richiesta con un framework più complesso.
 
 Leggi [agency-os-operations](../agency-os-operations/SKILL.md) per catalogo, copertura, permessi e verifiche. Per applicare il piano usa [progetto](../progetto/SKILL.md) e [task](../task/SKILL.md), senza duplicarne i contratti. Questa skill governa la costruzione del piano; quelle di entità governano le singole mutazioni.

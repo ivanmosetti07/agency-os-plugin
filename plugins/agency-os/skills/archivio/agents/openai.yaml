@@ -1,0 +1,13 @@
+interface:
+  display_name: "Archivio"
+  short_description: "Cerca, archivia, ripristina e riapre i lavori"
+  default_prompt: "Usa $archivio per ritrovare questo lavoro e rimetterlo in uso."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Ricerca in archivio, ripristino, riapertura ed eliminazione"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

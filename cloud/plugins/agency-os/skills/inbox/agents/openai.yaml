@@ -1,0 +1,13 @@
+interface:
+  display_name: "Inbox"
+  short_description: "Annota, smista e trasforma"
+  default_prompt: "Usa $inbox per smistare quello che ho annotato."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Promemoria, idee, note e azioni dai meeting"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

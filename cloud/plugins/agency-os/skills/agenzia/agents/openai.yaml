@@ -1,0 +1,13 @@
+interface:
+  display_name: "Agenzia"
+  short_description: "Impostazioni, AI, caselle, collegamenti e registro"
+  default_prompt: "Usa $agenzia per controllare e sistemare le impostazioni dell'agenzia."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Impostazioni, AI, caselle, webhook, Drive e registro dell'agenzia"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

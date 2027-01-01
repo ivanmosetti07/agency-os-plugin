@@ -1,0 +1,13 @@
+interface:
+  display_name: "Team"
+  short_description: "Persone, inviti, carico, agenti e partner"
+  default_prompt: "Usa $team per vedere chi è libero questa settimana."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Persone, inviti, compensi, ore, agenti AI e partner"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

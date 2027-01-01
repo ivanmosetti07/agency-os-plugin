@@ -1,9 +1,11 @@
 ---
 name: agency-os-operations
-description: Workflow generale e fallback per operazioni trasversali su Agency OS tramite MCP, inclusi finanza, contratti, chat, knowledge e allegati. Usala quando la richiesta attraversa più domini o non è coperta da una skill dedicata; per pianificazione da allineamenti o idee preferisci pianifica, per task, progetti, clienti, business, preventivi, meeting e PED la skill specifica.
+description: Workflow generale e fallback per operazioni trasversali su Agency OS tramite MCP, inclusi finanza, contratti, chat, knowledge e allegati. Usala quando la richiesta attraversa più domini o non è coperta da una skill dedicata; per pianificazione da allineamenti o idee preferisci pianifica, per tutto il resto la skill della singola cosa (task, progetto, cliente, business, sales, preventivo, contratto, economics, marketing, meeting, calendario, inbox, chat, notifiche, documenti, contatti, team, agenzia, archivio, profilo e le altre).
 ---
 
 # Operazioni Agency OS
+
+Chiama `get_working_profile` con `skill: "agency-os-operations"`, se lo schema la accetta, altrimenti senza `skill`, e applica quello che trovi: vale più delle abitudini di questa skill, mai più delle conferme e dei permessi.
 
 Usa l'MCP Agency OS come superficie condivisa del lavoro dell'agenzia. Applica sempre i controlli di questo documento, anche quando una richiesta sembra semplice.
 
@@ -71,6 +73,21 @@ Concludi indicando copertura, prove osservate, modifiche applicate, elementi non
 Le richieste di sola lettura o brainstorming senza scritture non autorizzano task, commenti o messaggi di servizio. Il tracciamento seguente si applica solo nello scope del lavoro operativo autorizzato.
 
 Se `whoami` restituisce `user.is_ai_agent: true` lavori come agente AI del team, con i permessi di un collaboratore sui soli clienti assegnati e senza azioni distruttive. Chi ti segue vede in Team → Agenti AI ogni task che crei, sposti o completi, quindi tieni Agency OS allineato al lavoro reale: ogni richiesta è una task con te in «Esegue», va «In corso» quando cominci e «In attesa» con un commento quando aspetti qualcuno, i passaggi importanti vanno nei commenti, la chiusura avviene con un report di completamento e i cambi di un progetto con `publish_entity_update`. Segnalazioni, errori che ti bloccano, report e domande vanno nella tua chat di Agency OS (`list_chat_rooms` con `room_type: manual`, poi `post_chat_message`): chi ti segue riceve la notifica. Non eliminare, non archiviare e non toccare clienti fuori dalla tua lista: chiedi.
+
+## Lavora come un agente
+
+Un collega può chiederti di lavorare a nome di un agente AI della sua agenzia.
+
+1. `list_my_agents`, poi `switch_agent` con il suo id. Se il nome non è unico chiedi quale.
+2. Richiama `get_working_profile` e di' a nome di chi lavori, anche prima di ogni scrittura: da lì valgono i permessi dell'agente, limitati ai suoi clienti.
+3. Il passaggio vale per tutte le chat della stessa app e finisce dopo 4 ore senza uso. Per «torna a me» passa `agent_id: null`.
+4. Se una richiesta si ferma con «Il passaggio all'agente è finito» non è stato fatto niente: dillo alla persona e chiedi se proseguire a suo nome o tornare all'agente. Non ripetere la richiesta da solo.
+
+Accessi, notifiche, account collegati, inviti e tutto ciò che riguarda la persona sta nella skill [profilo](../profilo/SKILL.md).
+
+## Password e accessi
+
+Le password non passano dall'AI, né in lettura né in scrittura: `list_credentials` dice quali accessi esistono, la password la legge o la scrive una persona nell'app. Non chiederla in chat e non metterla in note, commenti o task.
 
 ## Agency OS nel pannello laterale
 

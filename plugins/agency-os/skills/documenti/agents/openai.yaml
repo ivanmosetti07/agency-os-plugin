@@ -1,0 +1,13 @@
+interface:
+  display_name: "Documenti"
+  short_description: "Guide, processi e percorso Per iniziare"
+  default_prompt: "Usa $documenti per scrivere la procedura di questo lavoro."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Guide, processi, allegati e Drive dell'agenzia"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

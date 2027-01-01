@@ -1,0 +1,13 @@
+interface:
+  display_name: "Contatti"
+  short_description: "Rubrica, note e chi risentire"
+  default_prompt: "Usa $contatti per trovare questa persona e segnare cosa ci siamo detti."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Rubrica, relazioni, collegamenti e importazione"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

@@ -2,7 +2,30 @@
 
 Marketplace multipiattaforma per usare l'MCP Agency OS da ChatGPT, Codex e Claude Code. Il pacchetto collega l'endpoint remoto autenticato e include skill per il lavoro operativo, il daily brief, la riconciliazione col vault e la gestione del second brain PARA.
 
-La versione `1.6.2` è allineata al catalogo `2026-09-30.1` e al server contract `0.14.1`. Le operazioni Economics/Qonto mantengono sempre il confine agenzia–conto e trattano `qonto_id` come campo di sola lettura.
+La versione `2.0.0` è allineata al catalogo `2026-12-31.1` e al server contract `0.27.0` (711 tool in 36 toolset). Le operazioni Economics/Qonto mantengono sempre il confine agenzia–conto e trattano `qonto_id` come campo di sola lettura.
+
+## Aggiornamento 2.0.0 — Agency OS 2.0
+
+Allineato alla versione 2.0 dell'app. Le skill passano da 15 a 30: una per ogni parte di Agency OS, invece di passare tutto dalla skill generale.
+
+- **Nuove**: `profilo`, `agenzia`, `team`, `archivio`, `contatti`, `documenti`, `calendario`, `inbox`, `notifiche`, `chat`, `sales`, `contratto`, `economics`, `marketing`, `lezioni`.
+- **Aggiornate**: `cliente`, `business`, `progetto`, `task`, `meeting`, `preventivo`, `strategia`, `report-cliente`, `brandbook`, `ped-social`, `daily-brief` (la giornata letta con una chiamata sola).
+- **Metodo di lavoro**: ogni skill legge `get_working_profile`, cioè come lavora l'agenzia e come lavora la persona, e lo applica senza superare conferme e permessi.
+- **Lavora come un agente**: `list_my_agents` e `switch_agent` fanno lavorare l'AI a nome di un agente del team, con i suoi permessi; «torna a me» con `agent_id: null`.
+- **Password**: non passano più dall'AI. `get_credential_secret` non esiste più e risponde dove leggerle nell'app; `create_credential` e `update_credential` non accettano `password`.
+
+Chi usa già il connettore può continuare: i nomi storici rispondono ancora e i parametri tolti vengono tradotti, ignorati con un avviso in `warnings` quando non cambiavano nulla, oppure rifiutati indicando il tool da usare. Cosa è cambiato:
+
+| Prima | Adesso |
+|---|---|
+| `compute_client_health` | risponde `get_health`: lo stato lo calcola Agency OS |
+| `update_project` con `status: "archived"` | `archive_project` |
+| `create_meeting`, `update_meeting` con `status` o `action_items` | `complete_meeting`, `cancel_meeting`, `create_meeting_follow_up_item` |
+| `update_meeting_follow_up_item` con `status: "converted"` | `convert_meeting_follow_up_item` |
+| `create_quote` con `status: "sent"` o `"accepted"` | `send_quote`, `accept_quote` |
+| `update_inbox_item` con `status` | `archive_inbox_item`, `restore_inbox_item`, `convert_inbox_item` |
+| `create_booking_form` con `is_active` | il modulo nasce bozza, poi `set_booking_form_status` |
+| `create_onboarding_request` con `sections` | `save_onboarding_template`, poi `template_id` |
 
 ## Aggiornamento 1.25.0 — Metodo operativo, privacy e chiusura completa
 
@@ -72,7 +95,7 @@ Le scritture producono gli stessi effetti della web app. `create_task`, `update_
 
 ## Skill
 
-Sono incluse `daily-brief`, `aggiorna-lavoro`, `pianifica`, `task`, `progetto`, `cliente`, `business`, `preventivo`, `meeting`, `ped-social`, `report-cliente`, `strategia`, `brandbook`, `presentazioni` e la base `agency-os-operations`.
+Sono incluse `agenzia`, `aggiorna-lavoro`, `archivio`, `brandbook`, `business`, `calendario`, `chat`, `cliente`, `contatti`, `contratto`, `daily-brief`, `documenti`, `economics`, `inbox`, `lezioni`, `marketing`, `meeting`, `notifiche`, `ped-social`, `pianifica`, `presentazioni`, `preventivo`, `profilo`, `progetto`, `report-cliente`, `sales`, `strategia`, `task`, `team` e la base `agency-os-operations`.
 
 Ogni skill di entità spiega separatamente creazione e modifica. Prima di chiedere dati, legge schema, contesto ed entità collegate e precompila tutti i campi risolvibili. I soli obbligatori ancora mancanti vengono chiesti insieme, senza inventare ID, assegnatari, date, importi o condizioni. La guida completa è in [docs/USO-SKILL.md](docs/USO-SKILL.md).
 

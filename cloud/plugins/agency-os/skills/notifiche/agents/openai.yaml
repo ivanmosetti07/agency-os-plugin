@@ -1,0 +1,13 @@
+interface:
+  display_name: "Notifiche"
+  short_description: "Cosa aspetta te e cosa ricevere"
+  default_prompt: "Usa $notifiche per vedere cosa aspetta una mia risposta."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Notifiche, rinvii e preferenze"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

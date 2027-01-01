@@ -1,0 +1,13 @@
+interface:
+  display_name: "Chat"
+  short_description: "Riassumi, rispondi e scrivi al team"
+  default_prompt: "Usa $chat per riassumere cosa mi sono perso."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "agency-os"
+      description: "Chat interne, messaggi, gruppi e file"
+      transport: "streamable_http"
+      url: "https://agency-os.it/mcp"
+policy:
+  allow_implicit_invocation: true

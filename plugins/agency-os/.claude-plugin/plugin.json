@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "agency-os",
-  "version": "1.26.0",
-  "description": "Skill operative per Agency OS, daily brief e second brain PARA tramite MCP autenticato.",
+  "version": "2.0.0",
+  "description": "Skill operative per tutta Agency OS 2.0, dal daily brief a clienti, progetti, vendite, marketing ed economics, tramite MCP autenticato.",
   "author": {
     "name": "Agency OS",
     "url": "https://agency-os.it"
@@ -16,6 +16,9 @@
     "projects",
     "tasks",
     "editorial",
+    "sales",
+    "marketing",
+    "economics",
     "para",
     "mcp"
   ],

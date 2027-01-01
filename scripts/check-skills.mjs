@@ -6,20 +6,35 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const skillsRoot = resolve(root, "plugins/agency-os/skills");
 const expected = [
   "agency-os-operations",
+  "agenzia",
   "aggiorna-lavoro",
+  "archivio",
   "brandbook",
   "business",
+  "calendario",
+  "chat",
   "cliente",
+  "contatti",
+  "contratto",
   "daily-brief",
+  "documenti",
+  "economics",
+  "inbox",
+  "lezioni",
+  "marketing",
   "meeting",
+  "notifiche",
   "ped-social",
   "pianifica",
   "presentazioni",
   "preventivo",
+  "profilo",
   "progetto",
   "report-cliente",
+  "sales",
   "strategia",
-  "task"
+  "task",
+  "team"
 ];
 const mcpSkills = new Set(expected);
 

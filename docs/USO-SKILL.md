@@ -6,17 +6,36 @@ Le skill possono attivarsi dal linguaggio naturale. In Codex si possono richiama
 
 | Skill | Scopo |
 |---|---|
-| `daily-brief` | Brief della giornata in forma fissa: chiusure, calendario, priorità, deleghe, agenti, scadenze, salute e riconciliazione Agency OS in sola lettura |
+| `daily-brief` | Brief della giornata in forma fissa, in sola lettura: chiusure, calendario, priorità, deleghe, agenti, scadenze, salute e riconciliazione |
 | `aggiorna-lavoro` | Chiusura sessione, backlog, registri, lotto autorizzato vault-Agency OS e consegna completa con Daily Brief, DREAM e domande deduplicate |
-| `pianifica` | Da allineamenti, transcript o idee a un piano iterativo con progetto, task, ruoli, dipendenze, scadenze e slot richiesti; applica solo il lotto autorizzato |
-| `task` | Task, checklist, assegnatari, date, attività e notifiche |
-| `progetto` | Progetti, team, workflow, KPI e aggiornamento periodico |
-| `cliente` | Clienti, onboarding, relazioni e archiviazione sicura |
+| `pianifica` | Da allineamenti, transcript o idee a un piano con progetto, task, ruoli, dipendenze e scadenze; applica solo il lotto autorizzato |
+| `task` | Task, checklist, persone, lavorazioni, commenti, sondaggi e ripetizioni |
+| `progetto` | Progetti, squadra, fasi, prossima azione, ricorrenza e resa |
+| `cliente` | Clienti, squadra, portale, canali, accessi e archiviazione sicura |
 | `business` | Business interni distinti dai clienti |
-| `preventivo` | Preventivi, voci economiche, link, invio e verifiche di stato |
-| `meeting` | Meeting, calendario, partecipanti, note, transcript e follow-up |
+| `sales` | Lead, trattative, attività, pagamenti, onboarding e moduli di prenotazione |
+| `preventivo` | Preventivi, voci, listino, link, invio e accettazione |
+| `contratto` | Contratti dal preventivo alla firma |
+| `economics` | Conti, fatture, spese, movimenti, tasse e obiettivi |
+| `marketing` | Numeri, campagne, budget, dashboard e ipotesi |
+| `meeting` | Meeting, ospiti, promemoria, trascrizione, riepilogo e azioni |
+| `calendario` | Periodo, carico, spostamenti, task da pianificare e ritardi |
+| `inbox` | Promemoria, idee, note e azioni dai meeting |
+| `notifiche` | Cosa aspetta te, rinvii e preferenze |
+| `chat` | Chat interne, messaggi, gruppi e file |
 | `ped-social` | Piani editoriali, contenuti, media, revisioni e pubblicazione |
-| `agency-os-operations` | Contratto generale per operazioni MCP non coperte dalle skill dedicate |
+| `strategia` | Strategie e documenti per il cliente, con dati Meta Ads, link e commenti |
+| `report-cliente` | Report dei risultati, domande e modelli |
+| `brandbook` | Brandbook, capitoli, media e approvazione |
+| `lezioni` | Lezioni e corsi, video, copione, versioni e link |
+| `presentazioni` | Dettagli di caricamento e incorporamento delle presentazioni HTML |
+| `documenti` | Guide, processi, allegati e percorso «Per iniziare» |
+| `contatti` | Rubrica, note, collegamenti e chi risentire |
+| `team` | Persone, inviti, compensi, ore, agenti AI e partner |
+| `agenzia` | Impostazioni, AI, caselle, collegamenti e registro attività |
+| `archivio` | Cercare, archiviare, ripristinare, riaprire ed eliminare |
+| `profilo` | Il proprio account, accessi, notifiche e lavoro a nome di un agente |
+| `agency-os-operations` | Contratto generale per le richieste che attraversano più domini |
 
 ## Come crea un'entità
 

@@ -1,7 +1,7 @@
 {
   "name": "dev-6a1fdf46973081919854c960a2d7adbb",
-  "version": "1.26.0",
-  "description": "Skill per Agency OS, daily brief, riconciliazione e second brain PARA tramite MCP.",
+  "version": "2.0.0",
+  "description": "Skill operative per tutta Agency OS 2.0, dal daily brief a clienti, progetti, vendite, marketing ed economics, tramite MCP autenticato.",
   "author": {
     "name": "Agency OS",
     "url": "https://agency-os.it"
@@ -16,6 +16,9 @@
     "projects",
     "tasks",
     "editorial",
+    "sales",
+    "marketing",
+    "economics",
     "para",
     "mcp"
   ],
@@ -26,7 +29,7 @@
       "interface": {
         "displayName": "Agency OS",
         "shortDescription": "Task, clienti e progetti",
-        "longDescription": "Gestisci Agency OS in ChatGPT: task con filtri e viste tabella, board e calendario, clienti, progetti e PED social. Include daily brief, aggiornamento lavoro e gestione del second brain PARA tramite la tua connessione MCP.",
+        "longDescription": "Gestisci Agency OS in ChatGPT: task, clienti, progetti, calendario, meeting, sales, preventivi, contratti, marketing, economics, documenti e piani editoriali, con i permessi del tuo account. Include daily brief, aggiornamento lavoro, second brain PARA e 30 skill operative tramite la tua connessione MCP.",
         "developerName": "Agency OS",
         "category": "Productivity",
         "capabilities": [
